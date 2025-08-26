@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Just Because ❤️</title>
+    
+    <!-- Google Fonts for elegant typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- Basic Setup & Variables --- */
+        :root {
+            --title-font: 'Cormorant Garamond', serif;
+            --body-font: 'Poppins', sans-serif;
+            --text-color-light: #ffffff;
+            --text-color-dark: #4d423c;
+            --page-bg: #f5f0e9;
+            --overlay-color: rgba(40, 30, 30, 0.7);
+            --heart-color: #d96666;
+            --button-color: #a88776;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--body-font);
+            line-height: 1.7;
+            background-color: var(--page-bg);
+            color: var(--text-color-dark);
+            font-size: 16px;
+        }
+
+        /* --- Intro Section --- */
+        .intro-section {
+            padding: 120px 20px;
+            text-align: center;
+        }
+
+        .intro-text {
+            font-family: var(--title-font);
+            font-size: 3.5rem;
+            font-weight: 700;
+            font-style: italic;
+            line-height: 1.4;
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeIn 2s ease-out;
+        }
+        
+        /* --- Poem Section --- */
+        .poem-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px 100px 20px;
+        }
+
+        .poem-card {
+            position: relative;
+            width: 90%;
+            max-width: 700px;
+            padding: 4rem 3rem;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            color: var(--text-color-light);
+            text-align: center;
+            overflow: hidden;
+            background-image: url('love2.jpg'); /* IMPORTANT: Your photo here */
+            background-size: cover;
+            background-position: center;
+        }
+
+        .poem-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: var(--overlay-color);
+            z-index: 1;
+        }
+        
+        .poem-content { position: relative; z-index: 2; }
+
+        .poem {
+            font-family: var(--title-font);
+            font-size: 2.4rem;
+            font-weight: 700;
+            line-height: 1.6;
+            font-style: italic;
+            text-shadow: 1px 1px 8px rgba(0,0,0,0.8);
+        }
+        
+        .poem span { 
+            display: block; 
+            margin-bottom: 0.25rem;
+        }
+
+        .stanza-break {
+             height: 1.8rem;
+        }
+
+        /* --- 'This Is Us' Section --- */
+        .this-is-us {
+            padding: 100px 20px;
+            text-align: center;
+            background-color: #fff;
+        }
+        
+        .this-is-us h2 {
+            font-family: var(--title-font);
+            font-size: 3.5rem;
+            margin-bottom: 40px;
+        }
+        
+        .heart { color: var(--heart-color); }
+
+        .us-photo {
+            max-width: 100%;
+            width: 600px;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* --- Proposal Section --- */
+        .proposal-section {
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .proposal-section h2 {
+            font-size: 1.5rem;
+            font-weight: 300;
+            max-width: 600px;
+            margin: 0 auto 40px auto;
+        }
+        
+        .proposal-btn {
+            font-family: var(--title-font);
+            font-size: 1.8rem;
+            font-weight: 700;
+            padding: 15px 40px;
+            background-color: var(--button-color);
+            color: var(--text-color-light);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .proposal-btn:hover {
+            background-color: #947564;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 20px rgba(0,0,0,0.15);
+        }
+
+        /* --- Modal (Popup) Styling --- */
+        .modal {
+            display: none; position: fixed; z-index: 1000;
+            left: 0; top: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.75);
+            display: flex; align-items: center; justify-content: center;
+            padding: 15px;
+            opacity: 0; visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .modal.show { display: flex; opacity: 1; visibility: visible; }
+        
+        .modal-content {
+            background-color: #fff; padding: 40px; border-radius: 10px;
+            text-align: center; position: relative; max-width: 100%;
+            width: 450px; transform: scale(0.9); transition: transform 0.3s ease;
+        }
+
+        .modal.show .modal-content { transform: scale(1); }
+
+        .modal-content p {
+            font-family: var(--title-font); font-size: 2.5rem;
+            font-weight: 700; color: var(--text-color-dark); margin-bottom: 20px;
+        }
+        
+        .modal-gif { max-width: 100%; border-radius: 8px; }
+
+        .close-btn {
+            position: absolute; top: 10px; right: 20px;
+            font-size: 2.5rem; color: #aaa; cursor: pointer; line-height: 1;
+        }
+        .close-btn:hover { color: #333; }
+
+        /* --- Footer --- */
+        footer {
+            padding: 25px; text-align: center;
+            font-size: 0.9rem; background-color: #e4dcd3;
+        }
+
+        /* --- Animations --- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Mobile Responsive Design Updates --- */
+        @media (max-width: 768px) {
+            .intro-text { font-size: 2.3rem; }
+            .poem-card { padding: 3rem 1.8rem; }
+            .poem { font-size: 2rem; line-height: 1.7; }
+            .this-is-us h2 { font-size: 2.6rem; }
+            .us-photo { width: 90%; margin: 0 auto; }
+            .proposal-section h2 { font-size: 1.1rem; width: 90%; }
+            .proposal-btn { font-size: 1.5rem; padding: 12px 35px; }
+            .modal-content p { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="intro-section">
+        <h1 class="intro-text">"There is no special occasion to show love, because every day with you is a special occasion."</h1>
+    </header>
+
+    <main>
+        <section class="poem-section">
+            <div class="poem-card">
+                <div class="poem-overlay"></div>
+                <div class="poem-content">
+                    <h2 class="poem">
+                        <span>I’ll never stop writing of her grace,</span>
+                        <span>a gentle light I can’t replace.</span>
+                        <span>Her eyes, two stars that softly shine,</span>
+                        <span>a gaze that feels forever mine.</span>
+                        
+                        <div class="stanza-break"></div>
+
+                        <span>Her hair, a river dark and free,</span>
+                        <span>it flows through dreams and over me.</span>
+                        <span>Her smile, the dawn that warms my skies,</span>
+                        <span>a gift that makes the night subside.</span>
+                        
+                        <div class="stanza-break"></div>
+
+                        <span>Her lips, like roses touched with rain,</span>
+                        <span>a single kiss can ease all pain.</span>
+                        <span>They speak in whispers, sweet and true,</span>
+                        <span>a language only hearts can view.</span>
+                        
+                        <div class="stanza-break"></div>
+
+                        <span>Her soul, the most beautiful I’ve known,</span>
+                        <span>a sacred place that feels like home.</span>
+                        <span>It beats with mine in perfect rhyme,</span>
+                        <span>forever hers, forever mine.</span>
+                        <span>In every word, in all I do,</span>
+                        <span>I’ll never stop writing of her</span>
+                    </h2>
+                </div>
+            </div>
+        </section>
+        
+        <section class="this-is-us">
+            <h2>This Is Us, by the way <span class="heart"></span></h2>
+            <img src="batman.jpg" alt="batman.jpg" class="us-photo">
+        </section>
+
+        <section class="proposal-section">
+            <h2>No matter what happens, I’m here for you. I’ll hold you through every storm, every silence, every moment. You’ll never have to face this world alone. I’ll always be your safe place forever and always. So...</h2>
+            <button id="proposalBtn" class="proposal-btn">Click to Marry Me?</button>
+        </section>
+    </main>
+    
+    <footer>
+        <p>To my one and only,Lilly. Always.</p>
+    </footer>
+
+    <!-- The Modal (Popup) -->
+    <div id="proposalModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <p>We are already married my babygirl, ummmah</p>
+            <img src="marry.jpg" alt="Married GIF" class="modal-gif">
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById("proposalModal");
+        const btn = document.getElementById("proposalBtn");
+        const span = document.getElementsByClassName("close-btn")[0];
+
+        btn.onclick = function() { modal.classList.add('show'); }
+        span.onclick = function() { modal.classList.remove('show'); }
+        window.onclick = function(event) {
+            if (event.target == modal) { modal.classList.remove('show'); }
+        }
+    </script>
+
+</body>
+</html>
